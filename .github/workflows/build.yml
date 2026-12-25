@@ -526,6 +526,7 @@ jobs:
               let tiltDeg: Double
               let rotationHours: Double
               let style: PlanetStyle
+              let massEarth: Double
 
               var radiusAU: Double { return radiusKm / Astro.auKm }
           }
@@ -534,52 +535,52 @@ jobs:
               static let all: [BodyInfo] = [
                   BodyInfo(name: "Солнце", radiusKm: 695700, elements: nil,
                            color: UIColor(red: 1.0, green: 0.85, blue: 0.4, alpha: 1),
-                           tiltDeg: 7.25, rotationHours: 609.12, style: .sun),
+                           tiltDeg: 7.25, rotationHours: 609.12, style: .sun, massEarth: 332946),
                   BodyInfo(name: "Меркурий", radiusKm: 2439.7,
                            elements: OrbitElements(v: [0.38709927, 0.00000037, 0.20563593, 0.00001906, 7.00497902, -0.00594749,
                                                        252.25032350, 149472.67411175, 77.45779628, 0.16047689, 48.33076593, -0.12534081]),
                            color: UIColor(red: 0.7, green: 0.68, blue: 0.64, alpha: 1),
-                           tiltDeg: 0.03, rotationHours: 1407.6, style: .mercury),
+                           tiltDeg: 0.03, rotationHours: 1407.6, style: .mercury, massEarth: 0.0553),
                   BodyInfo(name: "Венера", radiusKm: 6051.8,
                            elements: OrbitElements(v: [0.72333566, 0.00000390, 0.00677672, -0.00004107, 3.39467605, -0.00078890,
                                                        181.97909950, 58517.81538729, 131.60246718, 0.00268329, 76.67984255, -0.27769418]),
                            color: UIColor(red: 0.95, green: 0.82, blue: 0.55, alpha: 1),
-                           tiltDeg: 177.36, rotationHours: 5832.5, style: .venus),
+                           tiltDeg: 177.36, rotationHours: 5832.5, style: .venus, massEarth: 0.815),
                   BodyInfo(name: "Земля", radiusKm: 6371.0,
                            elements: OrbitElements(v: [1.00000261, 0.00000562, 0.01671123, -0.00004392, -0.00001531, -0.01294668,
                                                        100.46457166, 35999.37244981, 102.93768193, 0.32327364, 0.0, 0.0]),
                            color: UIColor(red: 0.35, green: 0.6, blue: 1.0, alpha: 1),
-                           tiltDeg: 23.44, rotationHours: 23.9345, style: .earth),
+                           tiltDeg: 23.44, rotationHours: 23.9345, style: .earth, massEarth: 1.0),
                   BodyInfo(name: "Марс", radiusKm: 3389.5,
                            elements: OrbitElements(v: [1.52371034, 0.00001847, 0.09339410, 0.00007882, 1.84969142, -0.00813131,
                                                        -4.55343205, 19140.30268499, -23.94362959, 0.44441088, 49.55953891, -0.29257343]),
                            color: UIColor(red: 1.0, green: 0.45, blue: 0.3, alpha: 1),
-                           tiltDeg: 25.19, rotationHours: 24.6229, style: .mars),
+                           tiltDeg: 25.19, rotationHours: 24.6229, style: .mars, massEarth: 0.107),
                   BodyInfo(name: "Юпитер", radiusKm: 69911,
                            elements: OrbitElements(v: [5.20288700, -0.00011607, 0.04838624, -0.00013253, 1.30439695, -0.00183714,
                                                        34.39644051, 3034.74612775, 14.72847983, 0.21252668, 100.47390909, 0.20469106]),
                            color: UIColor(red: 0.9, green: 0.75, blue: 0.55, alpha: 1),
-                           tiltDeg: 3.13, rotationHours: 9.925, style: .jupiter),
+                           tiltDeg: 3.13, rotationHours: 9.925, style: .jupiter, massEarth: 317.8),
                   BodyInfo(name: "Сатурн", radiusKm: 58232,
                            elements: OrbitElements(v: [9.53667594, -0.00125060, 0.05386179, -0.00050991, 2.48599187, 0.00193609,
                                                        49.95424423, 1222.49362201, 92.59887831, -0.41897216, 113.66242448, -0.28867794]),
                            color: UIColor(red: 0.95, green: 0.85, blue: 0.6, alpha: 1),
-                           tiltDeg: 26.73, rotationHours: 10.656, style: .saturn),
+                           tiltDeg: 26.73, rotationHours: 10.656, style: .saturn, massEarth: 95.16),
                   BodyInfo(name: "Уран", radiusKm: 25362,
                            elements: OrbitElements(v: [19.18916464, -0.00196176, 0.04725744, -0.00004397, 0.77263783, -0.00242939,
                                                        313.23810451, 428.48202785, 170.95427630, 0.40805281, 74.01692503, 0.04240589]),
                            color: UIColor(red: 0.6, green: 0.9, blue: 0.95, alpha: 1),
-                           tiltDeg: 97.77, rotationHours: 17.24, style: .uranus),
+                           tiltDeg: 97.77, rotationHours: 17.24, style: .uranus, massEarth: 14.54),
                   BodyInfo(name: "Нептун", radiusKm: 24622,
                            elements: OrbitElements(v: [30.06992276, 0.00026291, 0.00859048, 0.00005105, 1.77004347, 0.00035372,
                                                        -55.12002969, 218.45945325, 44.96476227, -0.32241464, 131.78422574, -0.00508664]),
                            color: UIColor(red: 0.3, green: 0.45, blue: 1.0, alpha: 1),
-                           tiltDeg: 28.32, rotationHours: 16.11, style: .neptune),
+                           tiltDeg: 28.32, rotationHours: 16.11, style: .neptune, massEarth: 17.15),
                   BodyInfo(name: "Плутон", radiusKm: 1188.3,
                            elements: OrbitElements(v: [39.48211675, -0.00031596, 0.24882730, 0.00005170, 17.14001206, 0.00004818,
                                                        238.92903833, 145.20780515, 224.06891629, -0.04062942, 110.30393684, -0.01183482]),
                            color: UIColor(red: 0.85, green: 0.72, blue: 0.62, alpha: 1),
-                           tiltDeg: 122.53, rotationHours: 153.29, style: .pluto)
+                           tiltDeg: 122.53, rotationHours: 153.29, style: .pluto, massEarth: 0.0022)
               ]
           }
 
@@ -827,6 +828,18 @@ jobs:
               var spinNodes = [SCNNode]()
               var markers = [SCNNode]()
               var positions = [V3]()
+              var tilts = [SCNNode]()
+
+              // состояние песочницы
+              var sandbox = false
+              var velocities = [V3]()          // а.е. в сутки
+              var masses = [Double]()          // в массах Земли
+              var radiusScale = [Double]()
+              var alive = [Bool]()
+              private var trails = [[V3]]()
+              private let trailGroup = SCNNode()
+              private var trailCenter = V3(0, 0, 0)
+              static let gEarth = 0.0002959122082855911 / 332946.0
 
               init() {
                   starfield = Starfield.make()
@@ -835,6 +848,7 @@ jobs:
                   scene.background.contents = UIColor.black
                   scene.rootNode.addChildNode(world)
                   world.addChildNode(orbitGroup)
+                  world.addChildNode(trailGroup)
 
                   let cam = SCNCamera()
                   cam.fieldOfView = 55
@@ -857,6 +871,7 @@ jobs:
                   scene.rootNode.addChildNode(ambientNode)
 
                   positions = Array(repeating: V3(0, 0, 0), count: bodies.count)
+                  resetState()
                   buildBodies()
                   updatePositions(T: (Astro.julianDate(Date()) - 2451545.0) / 36525.0)
                   buildOrbits(T: (Astro.julianDate(Date()) - 2451545.0) / 36525.0)
@@ -864,7 +879,7 @@ jobs:
 
               func defaultDistance(_ i: Int) -> Double {
                   if i == 0 { return 90 }
-                  return bodies[i].radiusAU * 5
+                  return radius(i) * 5
               }
 
               private func buildBodies() {
@@ -895,6 +910,7 @@ jobs:
                       }
 
                       pivot.addChildNode(tilt)
+                      tilts.append(tilt)
 
                       if i == 0 {
                           let lightNode = SCNNode()
@@ -992,6 +1008,190 @@ jobs:
                   }
               }
 
+              // MARK: Песочница
+
+              func radius(_ i: Int) -> Double { return bodies[i].radiusAU * radiusScale[i] }
+
+              private func resetState() {
+                  sandbox = false
+                  velocities = Array(repeating: V3(0, 0, 0), count: bodies.count)
+                  masses = bodies.map { $0.massEarth }
+                  radiusScale = Array(repeating: 1.0, count: bodies.count)
+                  alive = Array(repeating: true, count: bodies.count)
+                  trails = Array(repeating: [V3](), count: bodies.count)
+              }
+
+              func reset(T: Double) {
+                  resetState()
+                  for i in 0..<bodies.count {
+                      pivots[i].isHidden = false
+                      setRadiusScale(i, 1.0)
+                  }
+                  trailGroup.childNodes.forEach { $0.removeFromParentNode() }
+                  orbitGroup.isHidden = false
+                  updatePositions(T: T)
+              }
+
+              func setRadiusScale(_ i: Int, _ k: Double) {
+                  radiusScale[i] = k
+                  let f = Float(k)
+                  tilts[i].scale = SCNVector3(f, f, f)
+              }
+
+              // Переход от точных орбит JPL к гравитации всех тел друг на друга
+              func startSandbox(T: Double) {
+                  if sandbox { return }
+                  sandbox = true
+                  let h = 0.01 / 36525.0
+                  var momentum = V3(0, 0, 0)
+                  var total = 0.0
+                  for i in 0..<bodies.count {
+                      if let el = bodies[i].elements {
+                          let d = el.position(T: T + h) - el.position(T: T - h)
+                          velocities[i] = Astro.sceneCoords(d / 0.02)
+                      }
+                      momentum += velocities[i] * masses[i]
+                      total += masses[i]
+                  }
+                  // чтобы вся система не уплывала
+                  for i in 0..<bodies.count { velocities[i] -= momentum / total }
+                  orbitGroup.isHidden = true
+              }
+
+              private func accelerations() -> [V3] {
+                  var acc = Array(repeating: V3(0, 0, 0), count: bodies.count)
+                  for i in 0..<bodies.count where alive[i] {
+                      for j in 0..<bodies.count where j != i && alive[j] {
+                          let d = positions[j] - positions[i]
+                          let r = max(simd_length(d), 1e-6)
+                          acc[i] += d * (SolarScene.gEarth * masses[j] / (r * r * r))
+                      }
+                  }
+                  return acc
+              }
+
+              // Чем ближе и быстрее тела, тем мельче шаг
+              private func stepSize() -> Double {
+                  var h = 2.0
+                  for i in 0..<bodies.count where alive[i] {
+                      for j in (i + 1)..<bodies.count where alive[j] {
+                          let r = max(simd_length(positions[j] - positions[i]), 1e-6)
+                          let v = max(simd_length(velocities[j] - velocities[i]), 1e-12)
+                          let fall = (r * r * r / (SolarScene.gEarth * (masses[i] + masses[j]))).squareRoot()
+                          h = min(h, 0.03 * min(fall, r / v))
+                      }
+                  }
+                  return max(h, 1e-4)
+              }
+
+              // Двигает систему вперёд, возвращает сколько суток реально посчитано
+              // и список слияний (кто поглощён, кем)
+              func simulate(days: Double) -> (Double, [(Int, Int)]) {
+                  var left = days
+                  var steps = 0
+                  var merges = [(Int, Int)]()
+                  var acc = accelerations()
+                  while left > 1e-12 && steps < 600 {
+                      let h = min(left, stepSize())
+                      let before = positions
+                      for i in 0..<bodies.count where alive[i] {
+                          velocities[i] += acc[i] * (h / 2)
+                          positions[i] += velocities[i] * h
+                      }
+                      acc = accelerations()
+                      for i in 0..<bodies.count where alive[i] {
+                          velocities[i] += acc[i] * (h / 2)
+                      }
+                      let found = collide(before: before)
+                      if !found.isEmpty {
+                          merges += found
+                          acc = accelerations()
+                      }
+                      left -= h
+                      steps += 1
+                      recordTrails()
+                  }
+                  return (days - left, merges)
+              }
+
+              private func collide(before: [V3]) -> [(Int, Int)] {
+                  var merges = [(Int, Int)]()
+                  for i in 0..<bodies.count {
+                      for j in (i + 1)..<bodies.count where alive[i] && alive[j] {
+                          // ближайшее расстояние за шаг, чтобы быстрые тела не пролетали насквозь
+                          let a = before[j] - before[i]
+                          let d = positions[j] - positions[i] - a
+                          let len2 = simd_dot(d, d)
+                          var t = 0.0
+                          if len2 > 0 { t = max(0, min(1, -simd_dot(a, d) / len2)) }
+                          if simd_length(a + d * t) > radius(i) + radius(j) { continue }
+
+                          // Солнце всегда остаётся, иначе выживает более тяжёлое
+                          let keep = (i == 0 || masses[i] >= masses[j]) ? i : j
+                          let gone = keep == i ? j : i
+                          let m = masses[keep] + masses[gone]
+                          positions[keep] = (positions[keep] * masses[keep] + positions[gone] * masses[gone]) / m
+                          velocities[keep] = (velocities[keep] * masses[keep] + velocities[gone] * masses[gone]) / m
+                          let volume = pow(radius(keep), 3) + pow(radius(gone), 3)
+                          setRadiusScale(keep, cbrt(volume) / bodies[keep].radiusAU)
+                          masses[keep] = m
+                          alive[gone] = false
+                          pivots[gone].isHidden = true
+                          merges.append((gone, keep))
+                      }
+                  }
+                  return merges
+              }
+
+              // После перетаскивания даём планете круговую орбиту вокруг самого тяжёлого тела
+              func circularize(_ i: Int) {
+                  var c = i
+                  for j in 0..<bodies.count where alive[j] && masses[j] > masses[c] { c = j }
+                  if c == i { return }
+                  let r = positions[i] - positions[c]
+                  let side = simd_cross(V3(0, 1, 0), r)
+                  if simd_length(side) < 1e-9 { return }
+                  let speed = (SolarScene.gEarth * (masses[i] + masses[c]) / simd_length(r)).squareRoot()
+                  velocities[i] = velocities[c] + simd_normalize(side) * speed
+                  trails[i].removeAll()
+              }
+
+              private func recordTrails() {
+                  for i in 0..<bodies.count where alive[i] {
+                      let p = positions[i]
+                      if let last = trails[i].last,
+                         simd_length(p - last) < max(0.02 * simd_length(p - positions[0]), 0.001) { continue }
+                      trails[i].append(p)
+                      if trails[i].count > 320 { trails[i].removeFirst() }
+                  }
+              }
+
+              func rebuildTrails(center: V3) {
+                  trailGroup.childNodes.forEach { $0.removeFromParentNode() }
+                  trailCenter = center
+                  if !sandbox { return }
+                  for i in 0..<bodies.count where alive[i] && trails[i].count > 1 {
+                      var verts = [SCNVector3]()
+                      var idx = [Int32]()
+                      for p in trails[i] {
+                          let s = p - center
+                          verts.append(SCNVector3(Float(s.x), Float(s.y), Float(s.z)))
+                      }
+                      for k in 0..<(verts.count - 1) {
+                          idx.append(Int32(k))
+                          idx.append(Int32(k + 1))
+                      }
+                      let geo = SCNGeometry(sources: [SCNGeometrySource(vertices: verts)],
+                                            elements: [SCNGeometryElement(indices: idx, primitiveType: .line)])
+                      let m = SCNMaterial()
+                      m.lightingModel = .constant
+                      m.diffuse.contents = bodies[i].color.withAlphaComponent(0.5)
+                      m.writesToDepthBuffer = false
+                      geo.materials = [m]
+                      trailGroup.addChildNode(SCNNode(geometry: geo))
+                  }
+              }
+
               // Расставляем узлы относительно точки фокуса (плавающее начало координат — нет дрожания)
               func apply(center: V3, camPos: V3, jd: Double) {
                   for i in 0..<bodies.count {
@@ -1000,7 +1200,7 @@ jobs:
                       let d = max(simd_length(rel - camPos), 1e-12)
                       let s = Float(d * 0.028)
                       markers[i].scale = SCNVector3(s, s, s)
-                      markers[i].isHidden = bodies[i].radiusAU / d > 0.011
+                      markers[i].isHidden = radius(i) / d > 0.011
 
                       let hours = jd * 24.0
                       let turns = (hours / bodies[i].rotationHours).truncatingRemainder(dividingBy: 1.0)
@@ -1008,9 +1208,11 @@ jobs:
                   }
                   let sunRel = positions[0] - center
                   let sunD = max(simd_length(sunRel - camPos), 1e-12)
-                  let glowSize = Float(max(bodies[0].radiusAU * 16, sunD * 0.07))
+                  let glowSize = Float(max(radius(0) * 16, sunD * 0.07))
                   sunGlow.scale = SCNVector3(glowSize, glowSize, glowSize)
                   orbitGroup.position = SCNVector3(Float(-center.x), Float(-center.y), Float(-center.z))
+                  let shift = trailCenter - center
+                  trailGroup.position = SCNVector3(Float(shift.x), Float(shift.y), Float(shift.z))
               }
           }
 
@@ -1049,6 +1251,15 @@ jobs:
               @Published var dateText = ""
               @Published var infoText = ""
 
+              // карточка планеты
+              @Published var cardOpen = false
+              @Published var editing = false
+              @Published var cardLines = [String]()
+              @Published var radiusLog = 0.0
+              @Published var massLog = 0.0
+              @Published var alive = Array(repeating: true, count: Bodies.all.count)
+              @Published var sandbox = false
+
               private let galaxy = GalaxyScene()
               private let solar = SolarScene()
               private let gcam = OrbitCam(yaw: 0.0, pitch: 1.05, dist: 200)
@@ -1057,18 +1268,26 @@ jobs:
               private weak var view: SCNView?
               private var labels = [UILabel]()
 
+              // команды из интерфейса выполняются в потоке отрисовки
+              private let lock = NSLock()
+              private var commands = [() -> Void]()
+
               // состояние, которым живёт поток отрисовки
               private var activeGalaxy = true
               private var lastTime: TimeInterval = 0
               private var publishClock: Double = 0
+              private var trailClock: Double = 0
               private var jd: Double = Astro.julianDate(Date())
               private var speed: Double = 86400
-              private var pendingGalaxyFocus: Int? = nil
-              private var pendingSolarFocus: Int? = nil
               private var galaxyTarget = V3(0, 0, 0)
               private var gCenter = V3(0, 0, 0)
               private var sCenter = V3(0, 0, 0)
-              private var solarFocusIndex = 0
+              private var focusIndex = 0
+              private var editMode = false
+              private var editAnchor = V3(0, 0, 0)
+              private var dragging = false
+              private var dragMoved = false
+              private var grabOffset = V3(0, 0, 0)
 
               private static let dateFormatter: DateFormatter = {
                   let f = DateFormatter()
@@ -1077,6 +1296,22 @@ jobs:
                   f.dateFormat = "dd.MM.yyyy HH:mm 'UTC'"
                   return f
               }()
+
+              private var centuries: Double { return (jd - 2451545.0) / 36525.0 }
+
+              private func enqueue(_ command: @escaping () -> Void) {
+                  lock.lock()
+                  commands.append(command)
+                  lock.unlock()
+              }
+
+              private func runCommands() {
+                  lock.lock()
+                  let list = commands
+                  commands.removeAll()
+                  lock.unlock()
+                  list.forEach { $0() }
+              }
 
               // MARK: Управление из интерфейса
 
@@ -1111,51 +1346,260 @@ jobs:
 
               func setMode(galaxy g: Bool) {
                   isGalaxy = g
-                  activeGalaxy = g
-                  lastTime = 0
+                  cardOpen = false
+                  editing = false
+                  enqueue {
+                      self.endEdit()
+                      self.activeGalaxy = g
+                      self.lastTime = 0
+                  }
                   applyMode()
               }
 
               func setGalaxyFocus(_ i: Int) {
                   galaxyFocus = i
-                  pendingGalaxyFocus = i
+                  enqueue {
+                      var target = V3(0, 0, 0)
+                      if i == 1 { target = V3(Double(GalaxyConfig.sunDistance), 0, 0) }
+                      self.gcam.offset = self.gCenter - target
+                      self.galaxyTarget = target
+                      self.gcam.goal = (i == 1) ? 6 : 200
+                  }
               }
 
               func setSolarFocus(_ i: Int) {
                   solarFocus = i
-                  pendingSolarFocus = i
+                  cardOpen = true
+                  editing = false
+                  enqueue {
+                      self.endEdit()
+                      self.focus(i)
+                  }
               }
 
               func setSpeed(_ i: Int) {
                   speedIndex = i
-                  speed = Engine.speeds[i].1
+                  enqueue { self.speed = Engine.speeds[i].1 }
               }
 
+              func closeCard() {
+                  cardOpen = false
+                  editing = false
+                  enqueue { self.endEdit() }
+              }
+
+              func toggleEdit() {
+                  editing.toggle()
+                  let on = editing
+                  enqueue {
+                      if on {
+                          self.editMode = true
+                          self.editAnchor = self.solar.positions[self.focusIndex]
+                          self.scam.offset = self.sCenter - self.editAnchor
+                      } else {
+                          self.endEdit()
+                      }
+                  }
+              }
+
+              func setRadiusLog(_ x: Double) {
+                  radiusLog = x
+                  enqueue {
+                      self.beginSandbox()
+                      self.solar.setRadiusScale(self.focusIndex, pow(10, x))
+                      self.publishTexts()
+                  }
+              }
+
+              func setMassLog(_ x: Double) {
+                  massLog = x
+                  enqueue {
+                      self.beginSandbox()
+                      let i = self.focusIndex
+                      self.solar.masses[i] = self.solar.bodies[i].massEarth * pow(10, x)
+                      self.publishTexts()
+                  }
+              }
+
+              // кнопка «Сейчас» / «Сброс»: настоящая система на текущий момент
               func resetTime() {
-                  jd = Astro.julianDate(Date())
+                  editing = false
+                  enqueue {
+                      self.endEdit()
+                      self.jd = Astro.julianDate(Date())
+                      self.solar.reset(T: self.centuries)
+                      self.scam.offset = V3(0, 0, 0)
+                      self.focus(self.focusIndex)
+                      self.syncCard()
+                  }
+              }
+
+              // MARK: Внутреннее (поток отрисовки)
+
+              private func focus(_ i: Int) {
+                  focusIndex = i
+                  scam.offset = sCenter - solar.positions[i]
+                  scam.goal = solar.defaultDistance(i)
+                  syncCard()
+                  publishTexts()
+              }
+
+              private func endEdit() {
+                  if !editMode { return }
+                  editMode = false
+                  dragging = false
+                  scam.offset = sCenter - solar.positions[focusIndex]
+              }
+
+              private func beginSandbox() {
+                  if solar.sandbox { return }
+                  solar.startSandbox(T: centuries)
+                  syncCard()
+              }
+
+              private func syncCard() {
+                  let i = focusIndex
+                  let r = log10(solar.radiusScale[i])
+                  let m = log10(solar.masses[i] / solar.bodies[i].massEarth)
+                  let a = solar.alive
+                  let s = solar.sandbox
+                  DispatchQueue.main.async {
+                      self.solarFocus = i
+                      self.radiusLog = r
+                      self.massLog = m
+                      self.alive = a
+                      self.sandbox = s
+                  }
+              }
+
+              // MARK: Жесты
+
+              // Направление луча из камеры через точку экрана
+              private func ray(_ p: CGPoint, _ size: CGSize) -> V3 {
+                  let cp = scam.position()
+                  let forward = simd_normalize(cp * -1.0)
+                  let right = simd_normalize(simd_cross(forward, V3(0, 1, 0)))
+                  let up = simd_cross(right, forward)
+                  let tanV = tan(27.5 * Double.pi / 180)
+                  let nx = Double(p.x / size.width) * 2 - 1
+                  let ny = 1 - Double(p.y / size.height) * 2
+                  let aspect = Double(size.width / size.height)
+                  return simd_normalize(forward + right * (nx * tanV * aspect) + up * (ny * tanV))
+              }
+
+              // Расстояние в точках от касания до планеты и радиус её диска на экране
+              private func screenDistance(_ i: Int, _ p: CGPoint, _ size: CGSize) -> (Double, Double)? {
+                  let cp = scam.position()
+                  let forward = simd_normalize(cp * -1.0)
+                  let right = simd_normalize(simd_cross(forward, V3(0, 1, 0)))
+                  let up = simd_cross(right, forward)
+                  let v = solar.positions[i] - sCenter - cp
+                  let z = simd_dot(v, forward)
+                  if z <= 0 { return nil }
+                  let k = Double(size.height) / 2 / tan(27.5 * Double.pi / 180)
+                  let x = Double(size.width) / 2 + simd_dot(v, right) / z * k
+                  let y = Double(size.height) / 2 - simd_dot(v, up) / z * k
+                  return (hypot(x - Double(p.x), y - Double(p.y)), solar.radius(i) / z * k)
+              }
+
+              // Точка под пальцем: в плоскости эклиптики, а при взгляде сбоку в плоскости экрана
+              private func dragPoint(_ p: CGPoint, _ size: CGSize) -> V3? {
+                  let cp = scam.position()
+                  let dir = ray(p, size)
+                  let planet = solar.positions[focusIndex] - sCenter
+                  var normal = V3(0, 1, 0)
+                  if abs(dir.y) < 0.2 { normal = simd_normalize(cp * -1.0) }
+                  let denom = simd_dot(dir, normal)
+                  if abs(denom) < 1e-6 { return nil }
+                  let t = simd_dot(planet - cp, normal) / denom
+                  if t <= 0 || t > 1000 { return nil }
+                  return sCenter + cp + dir * t
+              }
+
+              @objc func handleTap(_ g: UITapGestureRecognizer) {
+                  guard !isGalaxy, let v = g.view else { return }
+                  let p = g.location(in: v)
+                  let size = v.bounds.size
+                  enqueue {
+                      var best = -1
+                      var bestScore = Double.greatestFiniteMagnitude
+                      for i in 0..<self.solar.bodies.count where self.solar.alive[i] {
+                          if let hit = self.screenDistance(i, p, size),
+                             hit.0 < max(32, hit.1 + 10) {
+                              let score = hit.0 - hit.1
+                              if score < bestScore {
+                                  best = i
+                                  bestScore = score
+                              }
+                          }
+                      }
+                      if best < 0 { return }
+                      let changed = best != self.focusIndex
+                      if changed {
+                          self.endEdit()
+                          self.focus(best)
+                      }
+                      DispatchQueue.main.async {
+                          self.cardOpen = true
+                          if changed { self.editing = false }
+                      }
+                  }
               }
 
               @objc func handlePan(_ g: UIPanGestureRecognizer) {
-                  let t = g.translation(in: g.view)
-                  g.setTranslation(CGPoint.zero, in: g.view)
-                  let cam = activeGalaxy ? gcam : scam
-                  cam.yaw -= Double(t.x) * 0.006
-                  cam.pitch += Double(t.y) * 0.006
-                  cam.pitch = max(-1.5, min(1.5, cam.pitch))
+                  guard let v = g.view else { return }
+                  let t = g.translation(in: v)
+                  g.setTranslation(CGPoint.zero, in: v)
+                  let p = g.location(in: v)
+                  let size = v.bounds.size
+                  let state = g.state
+                  enqueue {
+                      if state == .began && !self.activeGalaxy && self.editMode {
+                          let start = CGPoint(x: p.x - t.x, y: p.y - t.y)
+                          let i = self.focusIndex
+                          if let hit = self.screenDistance(i, start, size),
+                             hit.0 < max(50, hit.1),
+                             let point = self.dragPoint(start, size) {
+                              self.dragging = true
+                              self.dragMoved = false
+                              self.grabOffset = self.solar.positions[i] - point
+                          }
+                      }
+                      if self.dragging {
+                          if state == .began || state == .changed, let point = self.dragPoint(p, size) {
+                              self.beginSandbox()
+                              self.solar.positions[self.focusIndex] = point + self.grabOffset
+                              self.dragMoved = true
+                          }
+                          if state == .ended || state == .cancelled || state == .failed {
+                              self.dragging = false
+                              if self.dragMoved { self.solar.circularize(self.focusIndex) }
+                          }
+                          return
+                      }
+                      let cam = self.activeGalaxy ? self.gcam : self.scam
+                      cam.yaw -= Double(t.x) * 0.006
+                      cam.pitch += Double(t.y) * 0.006
+                      cam.pitch = max(-1.5, min(1.5, cam.pitch))
+                  }
               }
 
               @objc func handlePinch(_ g: UIPinchGestureRecognizer) {
                   let s = Double(g.scale)
                   g.scale = 1
                   if s > 0.01 {
-                      let cam = activeGalaxy ? gcam : scam
-                      cam.goal = cam.goal / s
+                      enqueue {
+                          let cam = self.activeGalaxy ? self.gcam : self.scam
+                          cam.goal = cam.goal / s
+                      }
                   }
               }
 
               // MARK: Цикл отрисовки
 
               func renderer(_ renderer: SCNSceneRenderer, updateAtTime time: TimeInterval) {
+                  runCommands()
+
                   var dt = 0.0
                   if lastTime != 0 { dt = min(0.1, time - lastTime) }
                   lastTime = time
@@ -1183,14 +1627,6 @@ jobs:
               }
 
               private func updateGalaxy(_ dt: Double) {
-                  if let f = pendingGalaxyFocus {
-                      pendingGalaxyFocus = nil
-                      var target = V3(0, 0, 0)
-                      if f == 1 { target = V3(Double(GalaxyConfig.sunDistance), 0, 0) }
-                      gcam.offset = gCenter - target
-                      galaxyTarget = target
-                      gcam.goal = (f == 1) ? 6 : 200
-                  }
                   gcam.offset = gcam.offset * exp(-dt * 3.5)
                   let center = galaxyTarget + gcam.offset
                   gCenter = center
@@ -1211,22 +1647,35 @@ jobs:
               }
 
               private func updateSolar(_ dt: Double) {
-                  jd += dt * speed / 86400.0
-                  let T = (jd - 2451545.0) / 36525.0
-                  solar.updatePositions(T: T)
-
-                  if let f = pendingSolarFocus {
-                      pendingSolarFocus = nil
-                      solarFocusIndex = f
-                      scam.offset = sCenter - solar.positions[f]
-                      scam.goal = solar.defaultDistance(f)
+                  // пока открыта шестерёнка, время стоит
+                  if !editMode {
+                      let days = dt * speed / 86400.0
+                      if solar.sandbox {
+                          let result = solar.simulate(days: days)
+                          jd += result.0
+                          for merge in result.1 {
+                              if merge.0 == focusIndex { focus(merge.1) }
+                          }
+                          if !result.1.isEmpty { syncCard() }
+                      } else {
+                          jd += days
+                          solar.updatePositions(T: centuries)
+                      }
                   }
+
                   scam.offset = scam.offset * exp(-dt * 3.5)
-                  let center = solar.positions[solarFocusIndex] + scam.offset
+                  let base = editMode ? editAnchor : solar.positions[focusIndex]
+                  let center = base + scam.offset
                   sCenter = center
 
-                  let minD = solar.bodies[solarFocusIndex].radiusAU * 1.3
+                  let minD = solar.radius(focusIndex) * (editMode ? 3 : 1.3)
                   smoothDistance(scam, minD: minD, maxD: 300, dt: dt)
+
+                  trailClock += dt
+                  if trailClock > 0.1 {
+                      trailClock = 0
+                      solar.rebuildTrails(center: center)
+                  }
 
                   let cp = scam.position()
                   solar.apply(center: center, camPos: cp, jd: jd)
@@ -1242,9 +1691,16 @@ jobs:
                   solar.starfield.scale = SCNVector3(sf, sf, sf)
               }
 
+              private static func massText(_ m: Double) -> String {
+                  if m >= 100 { return String(format: "%.0f", m) }
+                  if m >= 1 { return String(format: "%.2f", m) }
+                  return String(format: "%.4f", m)
+              }
+
               private func publishTexts() {
                   var info = ""
                   var date = ""
+                  var lines = [String]()
                   if activeGalaxy {
                       let ly = Int(gcam.dist * 1000)
                       if galaxyFocus == 0 {
@@ -1254,26 +1710,28 @@ jobs:
                       }
                   } else {
                       date = Engine.dateFormatter.string(from: Astro.date(fromJD: jd))
-                      let i = solarFocusIndex
-                      let name = solar.bodies[i].name
-                      let r = simd_length(solar.positions[i])
+                      if solar.sandbox { date += " · песочница" }
+                      let i = focusIndex
                       let camKm = scam.dist * Astro.auKm
-                      let camText = camKm < 1_000_000
-                          ? String(format: "%.0f км", camKm)
-                          : String(format: "%.2f а.е.", scam.dist)
-                      if i == 0 {
-                          info = "Солнце · радиус 695 700 км · камера: \(camText)"
-                      } else {
-                          let rText = String(format: "%.2f", r)
-                          let minText = String(format: "%.1f", r * 8.317)
-                          info = "\(name) · \(rText) а.е. от Солнца · свет идёт \(minText) мин · камера: \(camText)"
+                      info = camKm < 1_000_000
+                          ? String(format: "камера: %.0f км", camKm)
+                          : String(format: "камера: %.2f а.е.", scam.dist)
+                      lines.append(String(format: "Радиус: %.0f км", solar.radius(i) * Astro.auKm))
+                      lines.append("Масса: \(Engine.massText(solar.masses[i])) масс Земли")
+                      if i != 0 {
+                          let r = simd_length(solar.positions[i] - solar.positions[0])
+                          lines.append(String(format: "До Солнца: %.2f а.е.", r))
+                          lines.append(String(format: "Свет идёт: %.1f мин", r * 8.317))
+                          if solar.sandbox {
+                              let v = simd_length(solar.velocities[i] - solar.velocities[0]) * Astro.auKm / 86400
+                              lines.append(String(format: "Скорость: %.1f км/с", v))
+                          }
                       }
                   }
-                  let infoFinal = info
-                  let dateFinal = date
                   DispatchQueue.main.async {
-                      self.infoText = infoFinal
-                      self.dateText = dateFinal
+                      self.infoText = info
+                      self.dateText = date
+                      self.cardLines = lines
                   }
               }
 
@@ -1291,7 +1749,7 @@ jobs:
                   var results = [(String, CGPoint)?]()
                   for item in items {
                       let p = renderer.projectPoint(item.1.worldPosition)
-                      if p.z > 0 && p.z < 1 {
+                      if !item.1.isHidden && p.z > 0 && p.z < 1 {
                           results.append((item.0, CGPoint(x: CGFloat(p.x), y: CGFloat(p.y) + 16)))
                       } else {
                           results.append(nil)
@@ -1331,8 +1789,10 @@ jobs:
                   let pan = UIPanGestureRecognizer(target: engine, action: #selector(Engine.handlePan(_:)))
                   pan.maximumNumberOfTouches = 1
                   let pinch = UIPinchGestureRecognizer(target: engine, action: #selector(Engine.handlePinch(_:)))
+                  let tap = UITapGestureRecognizer(target: engine, action: #selector(Engine.handleTap(_:)))
                   v.addGestureRecognizer(pan)
                   v.addGestureRecognizer(pinch)
+                  v.addGestureRecognizer(tap)
                   return v
               }
 
@@ -1372,6 +1832,12 @@ jobs:
                               .font(.system(size: 12))
                               .foregroundColor(.white.opacity(0.85))
                               .multilineTextAlignment(.center)
+                          if !engine.isGalaxy && engine.cardOpen {
+                              HStack {
+                                  planetCard
+                                  Spacer()
+                              }
+                          }
                           Spacer()
                           bottomBar
                       }
@@ -1381,6 +1847,51 @@ jobs:
                   .background(Color.black)
                   .preferredColorScheme(.dark)
                   .statusBarHidden(true)
+              }
+
+              private var planetCard: some View {
+                  VStack(alignment: .leading, spacing: 5) {
+                      HStack(spacing: 10) {
+                          Text(Bodies.all[engine.solarFocus].name)
+                              .font(.system(size: 17, weight: .bold))
+                          Button(action: { engine.toggleEdit() }) {
+                              Image(systemName: "gearshape.fill")
+                                  .font(.system(size: 18))
+                                  .foregroundColor(engine.editing ? .blue : .white)
+                                  .frame(width: 32, height: 32)
+                          }
+                          Spacer()
+                          Button(action: { engine.closeCard() }) {
+                              Image(systemName: "xmark")
+                                  .foregroundColor(.white.opacity(0.7))
+                                  .frame(width: 32, height: 32)
+                          }
+                      }
+                      ForEach(engine.cardLines, id: \.self) { line in
+                          Text(line).font(.system(size: 12))
+                      }
+                      if engine.editing {
+                          Text(String(format: "Радиус ×%.2f", pow(10, engine.radiusLog)))
+                              .font(.system(size: 12, weight: .semibold))
+                          Slider(value: Binding(get: { engine.radiusLog },
+                                                set: { engine.setRadiusLog($0) }),
+                                 in: -1.0...2.0)
+                          Text(String(format: "Масса ×%.2f", pow(10, engine.massLog)))
+                              .font(.system(size: 12, weight: .semibold))
+                          Slider(value: Binding(get: { engine.massLog },
+                                                set: { engine.setMassLog($0) }),
+                                 in: -2.0...4.0)
+                          Text("Тяни планету пальцем. Щипок меняет масштаб. Время на паузе.")
+                              .font(.system(size: 11))
+                              .foregroundColor(.white.opacity(0.65))
+                              .fixedSize(horizontal: false, vertical: true)
+                      }
+                  }
+                  .foregroundColor(.white)
+                  .padding(10)
+                  .frame(width: 230)
+                  .background(RoundedRectangle(cornerRadius: 14).fill(Color.black.opacity(0.65)))
+                  .overlay(RoundedRectangle(cornerRadius: 14).stroke(Color.white.opacity(0.25), lineWidth: 1))
               }
 
               @ViewBuilder
@@ -1395,7 +1906,9 @@ jobs:
                           ScrollView(.horizontal, showsIndicators: false) {
                               HStack(spacing: 8) {
                                   ForEach(0..<Bodies.all.count, id: \.self) { i in
-                                      chip(Bodies.all[i].name, active: engine.solarFocus == i) { engine.setSolarFocus(i) }
+                                      if engine.alive[i] {
+                                          chip(Bodies.all[i].name, active: engine.solarFocus == i) { engine.setSolarFocus(i) }
+                                      }
                                   }
                               }
                           }
@@ -1404,7 +1917,7 @@ jobs:
                                   ForEach(0..<Engine.speeds.count, id: \.self) { i in
                                       chip(Engine.speeds[i].0, active: engine.speedIndex == i) { engine.setSpeed(i) }
                                   }
-                                  chip("Сейчас", active: false) { engine.resetTime() }
+                                  chip(engine.sandbox ? "Сброс" : "Сейчас", active: false) { engine.resetTime() }
                               }
                           }
                       }
