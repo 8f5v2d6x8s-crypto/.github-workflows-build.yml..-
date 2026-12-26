@@ -1,0 +1,64 @@
+name: KSing IPA Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      ipa_file:
+        description: "IPA filename in repository"
+        required: true
+        default: "input.ipa"
+
+jobs:
+  build:
+    name: Analyze IPA
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check IPA
+        run: |
+          python - <<'PY'
+          import zipfile
+          import os
+          import plistlib
+
+          ipa = "${{ inputs.ipa_file }}"
+
+          if not os.path.isfile(ipa):
+              raise SystemExit(f"IPA not found: {ipa}")
+
+          with zipfile.ZipFile(ipa) as archive:
+              names = archive.namelist()
+
+              plist_path = next(
+                  (n for n in names
+                   if n.startswith("Payload/")
+                   and n.endswith(".app/Info.plist")),
+                  None
+              )
+
+              if not plist_path:
+                  raise SystemExit("Info.plist not found")
+
+              info = plistlib.loads(archive.read(plist_path))
+
+              print("App:", info.get("CFBundleDisplayName"))
+              print("Bundle ID:", info.get("CFBundleIdentifier"))
+              print("Version:", info.get("CFBundleShortVersionString"))
+              print("Build:", info.get("CFBundleVersion"))
+
+              print("IPA analysis completed.")
+          PY
+
+      - name: Upload original IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: KSing-IPA-Input
+          path: ${{ inputs.ipa_file }}
